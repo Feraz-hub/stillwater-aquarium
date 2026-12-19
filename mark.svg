@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#f8f7e9">
+  <defs><g id="carp">
+    <path fill-rule="evenodd" d="M32 5C18 5 6 16 6 29c0 7 4 12 8 12 5 0 7-5 7-11 0-11 4-18 13-21 6-2 11 3 15 5-2-3-4-6-7-7 4 0 8-1 11-4-9 2-12 1-17 2zM11 34a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0Z"/>
+    <path d="M21 29c2-3 4-5 5-9-3 1-5 2-6 4Zm-13-9c-2 0-4 3-6 7 4-2 6-3 7-5Z"/>
+    <path d="M9 35q0 7 6 10m0-5 5 3M17 29q-3-14 16-22" fill="none" stroke="#f8f7e9" stroke-width="1.1" stroke-linecap="round"/>
+  </g></defs>
+  <use href="#carp"/><use href="#carp" transform="rotate(180 32 32)"/>
+  <circle cx="32" cy="32" r="3.2"/>
+</svg>

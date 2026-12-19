@@ -1,0 +1,61 @@
+#ocean{--ink:#031e2b}
+#live-reef{min-height:620px;height:100svh;position:relative;isolation:isolate;background:#032238;scroll-margin-top:0}
+.seascape{height:100%;width:100%;position:relative;overflow:hidden;background:#004f7a url(assets/reef.webp) center center/cover;isolation:isolate;user-select:none}
+.seascape::before,.seascape::after,.observe,.game-ui,#swim,#game-sheet{position:absolute;inset:0}
+.seascape::before{content:"";background:linear-gradient(180deg,#021e2a9c,transparent 30%,transparent 75%,#021621ba);z-index:-1}
+.seascape::after{content:"";background:linear-gradient(180deg,#021c2a54,transparent 20%,transparent 70%,#021827a1);pointer-events:none;z-index:0}
+.seascape.flood::before{background:linear-gradient(180deg,#00132399,#0b31495e 60%,#04132cc2)}
+#swim{width:100%;height:100%;display:block;cursor:crosshair}
+.observe,.game-ui{pointer-events:none;z-index:2;text-shadow:0 2px 8px #01182e82}
+.seascape button{pointer-events:auto;min-height:44px;text-shadow:inherit}
+.reef-heading,.reef-count{position:absolute;top:max(13vh,108px)}
+.reef-heading{left:var(--side)}
+.reef-heading h2{font-size:clamp(4rem,6.4vw,8rem)}
+.reef-heading p{font-size:1.02rem;line-height:1.45;max-width:36ch;margin-top:14px}
+.reef-count{right:var(--side);font-variant-numeric:tabular-nums;line-height:2}
+.reef-tools,.scoreline,.instructions>div{display:flex;align-items:center;gap:clamp(15px,2.5vw,44px)}
+.reef-tools{position:absolute;bottom:max(6vh,36px);left:var(--side);right:var(--side);font-weight:500}
+.reef-tools button:not(.circle,.shell):hover,#watch:hover{text-decoration:underline;text-underline-offset:6px}
+.shell{color:#09272d;background:var(--milk);border-radius:60px;padding:15px 28px;font-weight:600;text-shadow:none!important;gap:8px;transition:background-color .2s,transform .3s var(--ease)}
+.shell:hover{background:#ffdfa8;transform:translateY(-2px)}
+#survival{margin-left:auto}
+#game{height:100dvh;width:100%;max-height:100dvh;max-width:none;overflow:hidden;margin:0;background:#032238}
+#game[open]{animation:none}
+#game canvas{cursor:crosshair;touch-action:none}
+.scoreline{position:absolute;top:max(env(safe-area-inset-top),20px);left:var(--side);right:var(--side);font-variant-numeric:tabular-nums;font-size:1.125rem;font-weight:600}
+.lives,.harvest{display:inline-flex;align-items:center;gap:7px}
+.lives svg{fill:#ff9678;height:24px;width:24px;filter:drop-shadow(0 2px 3px #00152644)}
+.lives .spent{fill:#133f56;stroke:#ffead0;stroke-width:1.2}
+.harvest i{width:15px;height:15px;background:#ffdc67;border:2px solid #fff7d2;box-shadow:0 0 12px #f1b948b8;border-radius:50%}
+#game-pause{margin-left:auto}
+#game-end{margin-left:-8px}
+#burst{position:absolute;bottom:max(env(safe-area-inset-bottom),32px);right:var(--side);border-radius:50%;width:82px;height:82px;background:#082536a6;color:#f9ffec;border:2px solid #e6fffa;letter-spacing:.02em;font-weight:600;font-size:1.05rem;touch-action:none}
+#burst:disabled{opacity:.75;background:#183a4e9e;border-color:#ffffff66}
+#game-sheet{display:flex;align-items:center;justify-content:center;pointer-events:auto;background:#00182b9c;overflow:auto;padding:40px 24px}
+#game-sheet:not([hidden])~*{visibility:hidden}
+.game-ui:has(#game-sheet:not([hidden])) :is(#burst,.scoreline){visibility:hidden}
+.instructions{max-width:535px;margin:auto;text-align:center}
+.instructions h2{font-size:clamp(3.8rem,7.3vw,7.2rem);margin:0 0 30px}
+.instructions p{font-size:clamp(1rem,1.45vw,1.22rem);line-height:1.52;margin:13px auto;max-width:43ch}
+.instructions #game-keys,.instructions .best{font-size:1rem;color:#d7eeeb}
+.instructions>div{justify-content:center;margin-top:32px}
+#result:empty{display:none}
+@media(min-width:761px){
+  .roster:has(button:nth-child(5)) button{padding-block:10px}
+  .roster:has(button:nth-child(5)) img{width:44px;height:44px}
+}
+@media(max-width:900px) and (min-width:761px){nav{gap:22px}}
+@media(max-width:760px){
+  .reef-heading{top:92px}
+  .reef-count{top:auto;bottom:145px;right:auto;left:var(--side);font-size:.9rem}
+  .reef-heading p{max-width:28ch;margin-top:8px;font-size:.96rem}
+  .reef-tools{bottom:22px;display:grid;grid-template-columns:auto 1fr 1fr;gap:10px 12px;font-size:.9rem}
+  #survival{grid-column:1/-1;justify-self:stretch;margin:0;padding-block:12px}
+  .scoreline{gap:13px;left:4vw;right:4vw;font-size:.93rem}
+  .lives{gap:2px}.lives svg{width:17px;height:17px}
+  #burst{width:72px;height:72px}
+  .seascape{background-size:auto 100%;background-position:center}
+  .roster button:nth-child(5):last-child{grid-column:1/-1;flex-direction:row;align-items:center}
+  .roster button:nth-child(5):last-child img{width:calc(50% - 8px);height:20vw}
+}
+@media(max-height:520px){#game-sheet{padding:12px 28px}.instructions h2{font-size:3.6rem;margin-bottom:12px}.instructions p{margin:8px auto}.instructions>div{margin-top:16px}}

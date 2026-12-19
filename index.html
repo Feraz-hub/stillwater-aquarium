@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#062d29">
+  <meta name="description" content="Guide koi through a living pond, dodge sharks in a reef survival game and explore 24 aquatic animals from freshwater streams to the deep ocean.">
+  <title>Stillwater — A living atlas of aquatic life</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" as="font" href="assets/serif.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/water.webp">
+  <link rel="preload" as="image" href="assets/koi.webp">
+  <link rel="preload" as="image" href="assets/lilies.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reef.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="wave" viewBox="0 0 38 10"><path d="M1 6q4-5 9-1t9 0q4-4 9 0t9-1"/></symbol>
+    <symbol id="cursor" viewBox="0 0 24 24"><path d="m3.4 3 6 17 3-6.8 7-3.2Z"/><path d="m16 3 1-2m2 5 2-1"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="2.45"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l11-7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 9h20M2 15h20"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></symbol>
+    <symbol id="audio" viewBox="0 0 30 24"><path d="M2 10v4m5-9v14m5-11v8m5-14v20m5-15v10m5-7v4"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M5.5 14a6.5 6.5 0 0 0 13 0C18.5 10.5 12 3 12 3S5.5 10.5 5.5 14Z"/><path d="M9 14a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1Zm9 1v14"/></symbol>
+  </svg>
+  <a class="skip" href="#freshwater">Skip to habitats</a>
+  <header id="mast">
+    <a class="brand" href="#pond" aria-label="Stillwater, return to the pond"><img src="mark.svg" alt="" width="56" height="56"></a>
+    <nav aria-label="Main navigation">
+      <a id="home" href="#pond" aria-current="location">The Pond<svg class="active-wave"><use href="#wave"/></svg></a>
+      <div class="habitat-wrap">
+        <button type="button" id="habitats-button" aria-controls="habitats-nav" aria-expanded="false">Habitats<svg class="icon"><use href="#down"/></svg></button>
+        <div id="habitats-nav" hidden></div>
+      </div>
+      <a href="#live-reef">Live Reef</a>
+      <button class="index-open" type="button">Species Index</button>
+    </nav>
+    <div class="right">
+      <button type="button" id="sound" aria-label="Pond sound" aria-pressed="false"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="sound-label">Sound off</span></button>
+      <button type="button" id="mobile-menu" aria-label="Open navigation" aria-expanded="false"><svg class="icon"><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="pond" aria-labelledby="title">
+      <canvas class="water" aria-hidden="true"></canvas>
+      <canvas class="effects" aria-hidden="true"></canvas>
+      <div class="shade"></div>
+      <div class="title-block">
+        <h1 id="title">Stillwater</h1>
+        <p>A living atlas of aquatic life</p>
+      </div>
+      <div class="pond-footer">
+        <button type="button" id="feed" title="Drop food for the koi" aria-label="Feed the koi">
+          <svg class="icon"><use href="#cursor"/></svg>
+          <span class="mouse-copy">Move to guide <b>·</b> Click to feed</span><span class="touch-copy">Tap to feed the koi</span>
+        </button>
+        <a id="scroll" href="#freshwater">Scroll to explore<svg class="icon"><use href="#down"/></svg></a>
+        <div class="view-control">
+          <button type="button" id="motion" class="circle" title="Pause motion" aria-label="Pause motion"><svg class="icon"><use href="#pause"/></svg></button>
+          <button type="button" id="immersive" class="circle" title="Hide interface" aria-label="Hide interface" aria-pressed="false"><svg class="icon"><use href="#expand"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <div id="journey"></div>
+    <section id="live-reef" aria-labelledby="reef-title">
+      <div class="seascape" id="seascape">
+        <canvas id="swim" aria-label="A living reef with hunting sharks and schools of small fish"></canvas>
+        <div class="observe">
+          <div class="reef-heading">
+            <h2 id="reef-title">Live Reef</h2>
+            <p>Tap the water to feed the shoal. Select a shark to meet it.</p>
+          </div>
+          <div class="reef-count" id="reef-count"></div>
+          <div class="reef-tools">
+            <button type="button" id="still-reef" class="circle" aria-label="Pause reef"><svg class="icon"><use href="#pause"/></svg></button>
+            <button type="button" id="scatter">Add plankton</button>
+            <button type="button" id="tide" aria-pressed="false">Change tide</button>
+            <button type="button" id="survival" class="shell"><svg class="icon"><use href="#play"/></svg>Play survival</button>
+          </div>
+        </div>
+        <div class="game-ui" hidden>
+          <div class="scoreline">
+            <span class="lives" aria-label="Three lives"></span>
+            <span class="harvest"><i></i><span id="harvest">0 / 12</span></span>
+            <span id="seconds">60 s</span>
+            <button id="game-pause" class="circle" aria-label="Pause game"><svg class="icon"><use href="#pause"/></svg></button>
+            <button id="game-end" class="circle" aria-label="Leave game"><svg class="icon"><use href="#close"/></svg></button>
+          </div>
+          <button type="button" id="burst">Dash</button>
+          <div id="game-sheet">
+            <div class="instructions">
+              <h2 id="game-title">Survival swim</h2>
+              <p id="result" role="status"></p>
+              <p id="instructions">Collect 12 golden plankton in 60 seconds. You have three lives. Keep clear of the sharks.</p>
+              <p id="game-keys">Steer with your mouse or arrow keys. Click or press Space to dash.</p>
+              <p class="best" hidden></p>
+              <div><button id="start-swim" type="button" class="shell">Start swim</button><button id="watch" type="button">Watch reef</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="index" aria-labelledby="index-title">
+      <div class="index-heading"><h2 id="index-title">Species Index</h2><span id="count" role="status"></span></div>
+      <div class="index-tools">
+        <label class="search"><svg class="icon"><use href="#search"/></svg><input id="search-input" type="search" aria-label="Search species" placeholder="Search by name or animal group" autocomplete="off"></label>
+        <label class="filter"><select id="filter" aria-label="Filter by habitat"><option value="all">All habitats</option></select><svg class="icon"><use href="#down"/></svg></label>
+      </div>
+      <div id="animals"></div>
+      <div id="no-results" hidden><p>No species match your search.</p><button type="button" id="reset">Clear search and filters</button></div>
+    </section>
+  </main>
+  <footer><a href="#pond"><img src="mark.svg" alt="" width="42" height="42">Stillwater</a><a href="#pond">Back to the pond</a></footer>
+  <dialog id="profile" aria-labelledby="profile-name">
+    <button type="button" class="circle close" autofocus aria-label="Close profile"><svg class="icon"><use href="#close"/></svg></button>
+    <div class="pages"></div>
+  </dialog>
+  <dialog id="game" aria-labelledby="game-title"></dialog>
+  <noscript>This pond needs JavaScript for the fish to swim and the field guide to open.</noscript>
+</body>
+</html>
